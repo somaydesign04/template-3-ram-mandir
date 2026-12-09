@@ -24,9 +24,6 @@ app.use((req, res, next) => {
 
 const FRAMER_SITE_BASE = 'https://framerusercontent.com/sites/3usCmzLrz3xHMwnjbLYLVk/';
 const ALLOWED_FRAMER_FILE = /^[A-Za-z0-9._@-]+\.(mjs|js|json)$/;
-const TEXT_REPLACEMENTS = [
-  [/\bAkash\b/g, 'Someel'],
-];
 const bundleCache = new Map();
 
 function removeBetween(source, startMarker, endMarker, includeEnd = false) {
@@ -35,6 +32,14 @@ function removeBetween(source, startMarker, endMarker, includeEnd = false) {
   const end = source.indexOf(endMarker, start + startMarker.length);
   if (end === -1) return source;
   return source.slice(0, start) + source.slice(includeEnd ? end + endMarker.length : end);
+}
+
+function replaceBetween(source, startMarker, endMarker, transform) {
+  const start = source.indexOf(startMarker);
+  if (start === -1) return source;
+  const end = source.indexOf(endMarker, start + startMarker.length);
+  if (end === -1) return source;
+  return source.slice(0, start) + transform(source.slice(start, end)) + source.slice(end);
 }
 
 function transformSharedLib(body) {
@@ -60,6 +65,133 @@ function transformSharedLib(body) {
     .replace(/,\s*\.framer-U9Z1L \.framer-4q8m6c/g, '')
     .replace(/\.framer-U9Z1L \.framer-(1qmroij|4q8m6c|1yuwav3-container|d56a27|1jvdfys-container|q5h9yi|1o61imk)(\s*,\s*\.framer-U9Z1L \.framer-(q5h9yi|1o61imk))?\s*\{[^}]*\}/g, '');
 
+  // 4. Update document metadata inside cm(e,t)
+  body = body
+    .replace('title:`Ram Mandir Signature Website`', 'title:`Rohan & Aadhya — Wedding Invitation`')
+    .replace('description:`All Rights Reserved @Pehla Khat`', 'description:`Wedding Invitation of Rohan Mehta & Aadhya Sharma — 18 February 2027, Jaipur`');
+
+  // 5. Update tilted Hero couple names (Rohan & Aadhya)
+  body = replaceBetween(body, 'framer-1cq5orb', 'framer-b5ilo7', (section) =>
+    section
+      .replaceAll('children:`Akash`', 'children:`Rohan`')
+      .replaceAll('children:`Drashti`', 'children:`Aadhya`')
+  );
+
+  // 6. Update Invitation Details section (family names, couple full names, parents)
+  body = replaceBetween(body, 'framer-b5ilo7', 'framer-6sbd24', (section) =>
+    section
+      .replaceAll(
+        'children:`Late Shri. Rajmani Pathak & Smt. Ambika Pathak `',
+        'children:`Mr. Amit Mehta & Mrs. Neelam Mehta`'
+      )
+      .replaceAll(
+        'children:`S/o. Shri. Rajmani Pathak & Smt. Ambika Pathak `',
+        'children:`Mr. Rajesh Sharma & Mrs. Sunita Sharma`'
+      )
+      .replaceAll('the Pathak Family', 'the Mehta Family')
+      .replaceAll('children:`Akash`', 'children:`Rohan Mehta`')
+      .replaceAll(
+        'children:`G/S/o. Shri. Rajmani Pathak & Smt. Ambika Pathak S/o. Shri. Rajmani Pathak & Smt. Ambika Pathak `',
+        'children:`S/o. Mr. Amit Mehta & Mrs. Neelam Mehta`'
+      )
+      .replaceAll('children:`Drashti`', 'children:`Aadhya Sharma`')
+      .replaceAll(
+        '/*#__PURE__*/ p(s,{children:[/*#__PURE__*/ m(`p`,{className:`framer-styles-preset-b3i2gt`,"data-styles-preset":`Sagektm0i`,dir:`auto`,style:{"--framer-text-color":`rgb(143, 65, 20)`},children:`G/S/o. Shri. Rajmani Pathak & Smt. Ambika Pathak`}),/*#__PURE__*/ m(`p`,{className:`framer-styles-preset-b3i2gt`,"data-styles-preset":`Sagektm0i`,dir:`auto`,style:{"--framer-text-color":`rgb(143, 65, 20)`},children:`S/o. Shri. Rajmani Pathak & Smt. Ambika Pathak`})]})',
+        '/*#__PURE__*/ m(s,{children:/*#__PURE__*/ m(`p`,{className:`framer-styles-preset-b3i2gt`,"data-styles-preset":`Sagektm0i`,dir:`auto`,style:{"--framer-text-color":`rgb(143, 65, 20)`},children:`D/o. Mr. Rajesh Sharma & Mrs. Sunita Sharma`})})'
+      )
+      .replaceAll(
+        '/*#__PURE__*/ p(s,{children:[/*#__PURE__*/ m(`p`,{className:`framer-styles-preset-b3i2gt`,"data-styles-preset":`Sagektm0i`,dir:`auto`,style:{"--framer-text-alignment":`center`,"--framer-text-color":`rgb(143, 65, 20)`},children:`G/S/o. Shri. Rajmani Pathak & Smt. Ambika Pathak`}),/*#__PURE__*/ m(`p`,{className:`framer-styles-preset-b3i2gt`,"data-styles-preset":`Sagektm0i`,dir:`auto`,style:{"--framer-text-alignment":`center`,"--framer-text-color":`rgb(143, 65, 20)`},children:`S/o. Shri. Rajmani Pathak & Smt. Ambika Pathak`})]})',
+        '/*#__PURE__*/ m(s,{children:/*#__PURE__*/ m(`p`,{className:`framer-styles-preset-b3i2gt`,"data-styles-preset":`Sagektm0i`,dir:`auto`,style:{"--framer-text-alignment":`center`,"--framer-text-color":`rgb(143, 65, 20)`},children:`D/o. Mr. Rajesh Sharma & Mrs. Sunita Sharma`})})'
+      )
+  );
+
+  // 7. Update each of the 6 Wedding Events individually
+  const eventUpdates = [
+    ['"data-framer-name":`Event 1`', '"data-framer-name":`Event 2`', '15th Feb 2027, Monday', '6:00 PM Onwards'],
+    ['"data-framer-name":`Event 2`', '"data-framer-name":`Event 3`', '16th Feb 2027, Tuesday', '11:00 AM Onwards'],
+    ['"data-framer-name":`Event 3`', '"data-framer-name":`Event 4`', '17th Feb 2027, Wednesday', '11:00 AM Onwards'],
+    ['"data-framer-name":`Event 4`', '"data-framer-name":`Event 5`', '17th Feb 2027, Wednesday', '7:00 PM Onwards'],
+    ['"data-framer-name":`Event 5`', '"data-framer-name":`Event 6`', '18th Feb 2027, Thursday', '5:00 PM Onwards'],
+    ['"data-framer-name":`Event 6`', 'Pillar Arrangements', '19th Feb 2027, Friday', '7:30 PM Onwards'],
+  ];
+  for (const [startMarker, endMarker, dateText, timeText] of eventUpdates) {
+    body = replaceBetween(body, startMarker, endMarker, (section) =>
+      section
+        .replaceAll('children:` Mayra`', 'children:`Mayra`')
+        .replaceAll('29th Aug 2026, Friday', dateText)
+        .replaceAll('Pune, Maharashtra', 'The Royal Palace, Jaipur, Rajasthan')
+        .replaceAll('6 Pm Onwards', timeText)
+    );
+  }
+
+  // 8. Update Countdown target date to 18 February 2027
+  body = body.replace(
+    'targetDate:`2027-06-10T00:00:00.000Z`',
+    'targetDate:`2027-02-18T00:00:00.000Z`'
+  );
+
+  // 9. Append Somay Design branding signature as final element inside Elephant Photo (framer-hqvq9s)
+  const somayBrandingJsx =
+    '/*#__PURE__*/ p(`div`,{className:`somay-brand-sig`,"data-framer-name":`Somay Design Branding`,children:[' +
+      '/*#__PURE__*/ p(`svg`,{className:`somay-brand-monogram`,viewBox:`0 0 100 128`,fill:`none`,"aria-hidden":!0,children:[' +
+        '/*#__PURE__*/ m(`defs`,{children:/*#__PURE__*/ p(`linearGradient`,{id:`somay-gold-grad`,x1:`0%`,y1:`0%`,x2:`100%`,y2:`100%`,children:[' +
+          '/*#__PURE__*/ m(`stop`,{offset:`0%`,stopColor:`#F2DA9B`}),' +
+          '/*#__PURE__*/ m(`stop`,{offset:`50%`,stopColor:`#E8C77E`}),' +
+          '/*#__PURE__*/ m(`stop`,{offset:`100%`,stopColor:`#C99E4E`})' +
+        ']})}),' +
+        '/*#__PURE__*/ m(`path`,{fill:`url(#somay-gold-grad)`,d:`M 78 25 A 25 25 0 0 0 28 25 C 28 47, 71 68, 71 87 A 31 31 0 0 1 9 87 L 9 41.8 L 51 83.8 L 57.4 77.4 L 0 20 L 0 87 A 40 40 0 0 0 80 87 C 80 63, 37 42, 37 25 A 16 16 0 0 1 69 25 Z`}),' +
+        '/*#__PURE__*/ m(`path`,{fill:`url(#somay-gold-grad)`,d:`M 100 20 L 100 102 L 91 102 L 91 41.8 L 76.4 56.4 L 70 50 Z`})' +
+      ']}),' +
+      '/*#__PURE__*/ m(`p`,{className:`somay-brand-title`,children:`SOMAY DESIGN`}),' +
+      '/*#__PURE__*/ p(`a`,{className:`somay-brand-phone`,href:`tel:+918120004090`,"aria-label":`Call Somay Design at +91 8120004090`,children:[' +
+        '/*#__PURE__*/ p(`svg`,{className:`somay-brand-phone-icon`,viewBox:`0 0 40 40`,fill:`none`,"aria-hidden":!0,children:[' +
+          '/*#__PURE__*/ m(`circle`,{cx:`20`,cy:`20`,r:`18.5`,stroke:`#E8C77E`,strokeWidth:`1.6`}),' +
+          '/*#__PURE__*/ m(`g`,{transform:`translate(10.64 10.64) scale(0.78)`,children:/*#__PURE__*/ m(`path`,{d:`M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z`,stroke:`#E8C77E`,strokeWidth:`1.9`,strokeLinecap:`round`,strokeLinejoin:`round`})})' +
+        ']}),' +
+        '/*#__PURE__*/ m(`span`,{children:`+91 8120004090`})' +
+      ']})' +
+    ']})';
+
+  body = body.replace(
+    'targetDate:`2027-02-18T00:00:00.000Z`,tint:`rgb(221, 164, 93)`,width:`100%`})})})})]',
+    `targetDate:\`2027-02-18T00:00:00.000Z\`,tint:\`rgb(221, 164, 93)\`,width:\`100%\`})})})}),${somayBrandingJsx}]`
+  );
+
+  // 10. Replace all couple photos and social preview image with local /assets/ couple photos
+  body = body
+    .replaceAll(
+      'https://framerusercontent.com/assets/ywklsrPEpIWHGL14NVxY90PyAyY.png',
+      '/assets/couple-main.jpg'
+    )
+    .replaceAll(
+      'https://framerusercontent.com/images/Bqgd6mCInGuKi2DkoylipkjZttQ.webp?width=462&height=662',
+      '/assets/couple-gallery-1.jpg'
+    )
+    .replaceAll(
+      'https://framerusercontent.com/images/xx4y0hmowXnxGqMdaJGre6xiLNM.webp?width=424&height=606',
+      '/assets/couple-gallery-2.jpg'
+    )
+    .replaceAll(
+      'https://framerusercontent.com/images/vMtYMMpb3RXorGzKKQ7HrjYVc.webp?width=382&height=546',
+      '/assets/couple-gallery-3.jpg'
+    )
+    .replaceAll(
+      'https://framerusercontent.com/images/sjHDfRZ61KmVp6cmbH6fTVWk8wQ.webp?width=333&height=475',
+      '/assets/couple-gallery-4.jpg'
+    )
+    .replaceAll(
+      'https://framerusercontent.com/images/X2k4WiGTIyjwCt0kYjvNFw6Ew.webp?width=323&height=462',
+      '/assets/couple-gallery-5.jpg'
+    )
+    .replaceAll(
+      'https://framerusercontent.com/images/cuJqbfW35i2RRVw2Q3Vaix9WO8I.webp?scale-down-to=512&width=862&height=575 512w,https://framerusercontent.com/images/cuJqbfW35i2RRVw2Q3Vaix9WO8I.webp?width=862&height=575 862w',
+      '/assets/couple-main.jpg 862w'
+    )
+    .replaceAll(
+      'https://framerusercontent.com/images/cuJqbfW35i2RRVw2Q3Vaix9WO8I.webp?width=862&height=575',
+      '/assets/couple-main.jpg'
+    );
+
   return body;
 }
 
@@ -69,10 +201,40 @@ function transformSearchIndex(body) {
     const removedPhrases = new Set([
       'Looking forward to see you',
       'Please confirm your presence',
+      'G/S/o. Shri. Rajmani Pathak & Smt. Ambika Pathak',
+    ]);
+    const phraseMap = new Map([
+      ['Akash', 'Rohan Mehta'],
+      ['Drashti', 'Aadhya Sharma'],
+      ['Late Shri. Rajmani Pathak & Smt. Ambika Pathak', 'Mr. Amit Mehta & Mrs. Neelam Mehta'],
+      ['S/o. Shri. Rajmani Pathak & Smt. Ambika Pathak', 'Mr. Rajesh Sharma & Mrs. Sunita Sharma'],
+      [
+        'With immense joy and happiness,the Pathak Family invites you and your family to celebrate the wedding of their beloved son',
+        'With immense joy and happiness,the Mehta Family invites you and your family to celebrate the wedding of their beloved son',
+      ],
+      [
+        'G/S/o. Shri. Rajmani Pathak & Smt. Ambika Pathak S/o. Shri. Rajmani Pathak & Smt. Ambika Pathak',
+        'S/o. Mr. Amit Mehta & Mrs. Neelam Mehta',
+      ],
+      ['29th Aug 2026, Friday', '18th Feb 2027, Thursday'],
+      ['Pune, Maharashtra', 'The Royal Palace, Jaipur, Rajasthan'],
+      ['6 Pm Onwards', '5:00 PM Onwards'],
     ]);
     for (const entry of Object.values(data)) {
-      if (entry && Array.isArray(entry.p)) {
-        entry.p = entry.p.filter((text) => !removedPhrases.has(text));
+      if (!entry || typeof entry !== 'object') continue;
+      entry.title = 'Rohan & Aadhya — Wedding Invitation';
+      entry.description = 'Wedding Invitation of Rohan Mehta & Aadhya Sharma — 18 February 2027, Jaipur';
+      if (Array.isArray(entry.p)) {
+        entry.p = entry.p
+          .filter((text) => !removedPhrases.has(text))
+          .map((text) => phraseMap.get(text) ?? text);
+        entry.p.push(
+          'D/o. Mr. Rajesh Sharma & Mrs. Sunita Sharma',
+          '15th Feb 2027, Monday',
+          '16th Feb 2027, Tuesday',
+          '17th Feb 2027, Wednesday',
+          '19th Feb 2027, Friday'
+        );
       }
     }
     return JSON.stringify(data);
@@ -99,9 +261,6 @@ app.get('/framer-site/:file', async (req, res) => {
         return res.status(upstream.status).end();
       }
       body = await upstream.text();
-      for (const [pattern, replacement] of TEXT_REPLACEMENTS) {
-        body = body.replace(pattern, replacement);
-      }
       if (file.startsWith('shared-lib.')) {
         body = transformSharedLib(body);
       } else if (file.startsWith('searchIndex-')) {
