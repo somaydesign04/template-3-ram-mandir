@@ -5759,13 +5759,13 @@
                 bottom: auto !important;
                 height: 64px !important;
             }
-            .framer-U9Z1L .framer-dz8m7j,
-            .framer-U9Z1L .framer-csh4it {
-                max-width: 310px !important;
-            }
             .framer-U9Z1L .framer-hqvq9s {
                 padding: 0px 24px 258px 24px !important;
                 gap: 20px !important;
+            }
+            .framer-U9Z1L .framer-dz8m7j,
+            .framer-U9Z1L .framer-csh4it {
+                max-width: 326px !important;
             }
         }
         @media (min-width: 768px) and (max-width: 959.98px) {
@@ -5859,10 +5859,135 @@
             .framer-U9Z1L .framer-1c14dff { height: 126px !important; }
             .framer-U9Z1L .framer-1yzay5h { height: 118px !important; bottom: -56px !important; }
         }
+
+        /* ==========================================================================
+           Countdown Timer — High-Contrast Royal Styling
+           ========================================================================== */
+        @keyframes fw-countdown-glow {
+            0%, 100% {
+                box-shadow: 0 12px 30px rgba(74, 24, 13, 0.14), 0 2px 8px rgba(188, 140, 62, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.78), inset 0 1px 12px rgba(232, 199, 126, 0.22);
+                border-color: rgba(201, 158, 78, 0.68);
+            }
+            50% {
+                box-shadow: 0 14px 36px rgba(74, 24, 13, 0.2), 0 4px 14px rgba(212, 166, 86, 0.32), inset 0 0 0 1px rgba(255, 255, 255, 0.9), inset 0 1px 16px rgba(232, 199, 126, 0.34);
+                border-color: rgba(212, 166, 86, 0.92);
+            }
+        }
+
+        /* Keep countdown heading, subtext, divider & timer cleanly above background artwork */
+        .framer-U9Z1L .framer-dz8m7j,
+        .framer-U9Z1L .framer-csh4it,
+        .framer-U9Z1L .framer-1yogjqm,
+        .framer-U9Z1L .framer-up4vgj-container {
+            position: relative !important;
+            z-index: 6 !important;
+        }
+        .framer-U9Z1L .framer-dz8m7j p,
+        .framer-U9Z1L .framer-dz8m7j span {
+            --framer-text-color: #4A180D !important;
+            color: #4A180D !important;
+            text-shadow: 0 1px 10px rgba(255, 252, 245, 0.96), 0 0 3px rgba(255, 252, 245, 0.95);
+        }
+        .framer-U9Z1L .framer-csh4it p,
+        .framer-U9Z1L .framer-csh4it span {
+            --framer-text-color: #5C2410 !important;
+            color: #5C2410 !important;
+            text-shadow: 0 1px 8px rgba(255, 252, 245, 0.96), 0 0 3px rgba(255, 252, 245, 0.95);
+        }
+
+        /* Semi-transparent cream/ivory container with golden border, soft shadow & vertical separators */
+        .framer-U9Z1L .framer-up4vgj-container > div {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 28px !important;
+            padding: 16px 24px 14px !important;
+            border-radius: 18px !important;
+            background: linear-gradient(180deg, rgba(255, 251, 242, 0.95) 0%, rgba(251, 239, 218, 0.93) 100%) !important;
+            border: 1.5px solid rgba(201, 158, 78, 0.72) !important;
+            box-shadow: 0 12px 30px rgba(74, 24, 13, 0.15), 0 2px 8px rgba(188, 140, 62, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 1px 12px rgba(232, 199, 126, 0.24) !important;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            animation: fw-countdown-glow 4.5s ease-in-out infinite;
+        }
+        .framer-U9Z1L .framer-up4vgj-container > div > div {
+            position: relative !important;
+            min-width: 58px !important;
+            padding: 0 2px !important;
+        }
+        .framer-U9Z1L .framer-up4vgj-container > div > div + div::before {
+            content: "";
+            position: absolute;
+            left: -14px;
+            top: 10%;
+            height: 80%;
+            width: 1.5px;
+            background: linear-gradient(180deg, rgba(201, 158, 78, 0.12) 0%, rgba(188, 140, 62, 0.78) 50%, rgba(201, 158, 78, 0.12) 100%);
+            border-radius: 2px;
+            pointer-events: none;
+        }
+        /* Deep maroon/dark brown countdown numbers */
+        .framer-U9Z1L .framer-up4vgj-container span {
+            color: #4A180D !important;
+            font-weight: 800 !important;
+            font-variant-numeric: tabular-nums;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+        }
+        /* Crisp warm dark-brown countdown labels (DAYS, HOURS, MINUTES, SECONDS) */
+        .framer-U9Z1L .framer-up4vgj-container > div > div > div:last-child {
+            color: #6B2D14 !important;
+            font-weight: 700 !important;
+            font-size: 12px !important;
+            letter-spacing: 0.12em !important;
+            margin-top: 7px !important;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+        }
+
+        /* Mobile-only compact countdown sizing (leaves desktop/laptop 100% untouched) */
+        @media (max-width: 767.98px) {
+            .framer-U9Z1L .framer-up4vgj-container > div {
+                display: inline-flex !important;
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 14px !important;
+                padding: 8px 14px 7px !important;
+                border-radius: 12px !important;
+            }
+            .framer-U9Z1L .framer-up4vgj-container > div > div {
+                min-width: 38px !important;
+                padding: 0 1px !important;
+            }
+            .framer-U9Z1L .framer-up4vgj-container > div > div + div::before {
+                left: -7px !important;
+                top: 12% !important;
+                height: 76% !important;
+                width: 1px !important;
+            }
+            .framer-U9Z1L .framer-up4vgj-container > div > div > div:first-child > div {
+                height: 21px !important;
+                width: 12.5px !important;
+            }
+            .framer-U9Z1L .framer-up4vgj-container span {
+                font-size: 19px !important;
+                line-height: 21px !important;
+            }
+            .framer-U9Z1L .framer-up4vgj-container > div > div > div:last-child {
+                font-size: 8.5px !important;
+                letter-spacing: 0.08em !important;
+                margin-top: 3px !important;
+                line-height: 1.1 !important;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 scroll-behavior: auto !important;
                 transition-duration: 0.01ms !important;
+            }
+            .framer-U9Z1L .framer-up4vgj-container > div {
+                animation: none !important;
             }
         }
     </style>
