@@ -343,8 +343,7 @@
             };
         })();
     </script>
-    <link rel="preload" as="image" href="/assets/cover-portrait.jpg" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
-    <link rel="preload" as="image" href="/assets/cover-landscape.jpg" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
+    <link rel="preload" as="video" href="/assets/aistudio/5657178e6e2505cd413eb7adfa37e314__1__7654650b.mp4" type="video/mp4" fetchpriority="high">
 
     <script>
         (function() {
@@ -5593,11 +5592,22 @@
 
         /* Prevent event card venue/time clipping across mobile, tablet, and desktop */
         .framer-U9Z1L .framer-3sx2lp,
+        .framer-U9Z1L .framer-30c07i,
         .framer-U9Z1L .framer-1gm13n4,
         .framer-U9Z1L .framer-13b6nby,
         .framer-U9Z1L .framer-12a4ka3,
         .framer-U9Z1L .framer-1acyba0 {
             height: auto !important;
+            max-height: none !important;
+            overflow: visible !important;
+        }
+        .framer-U9Z1L .framer-jeng2p,
+        .framer-U9Z1L .framer-kmncsp,
+        .framer-U9Z1L .framer-vmc1j3,
+        .framer-U9Z1L .framer-1judz18,
+        .framer-U9Z1L .framer-hmuvt6,
+        .framer-U9Z1L .framer-uuldx {
+            max-height: none !important;
             overflow: visible !important;
         }
         .framer-U9Z1L .framer-1mgxbj8,
@@ -5609,26 +5619,152 @@
             height: auto !important;
             max-height: none !important;
         }
+
+        /* Smooth vertical touch scrolling over horizontal couple gallery */
+        .framer-U9Z1L .framer-14cdbw5,
+        .framer-U9Z1L .framer-1bje7qz {
+            touch-action: pan-y;
+        }
+
+        /* Mobile-first smartphone optimization (320px–767.98px) */
         @media (max-width: 767.98px) {
+            /* Keep mobile GPU compositing light and fluid */
+            .framer-U9Z1L,
+            .framer-U9Z1L * {
+                --framer-will-change-filter-override: auto;
+            }
+
+            /* Mobile-friendly readable typography */
+            .framer-U9Z1L .framer-styles-preset-1qi1aam:not(.rich-text-wrapper),
+            .framer-U9Z1L .framer-styles-preset-1qi1aam.rich-text-wrapper p {
+                --framer-font-size: calc(var(--framer-root-font-size, 1rem) * 0.875) !important;
+            }
+            .framer-U9Z1L .framer-styles-preset-7p3u5p:not(.rich-text-wrapper),
+            .framer-U9Z1L .framer-styles-preset-7p3u5p.rich-text-wrapper p {
+                --framer-font-size: calc(var(--framer-root-font-size, 1rem) * 0.8125) !important;
+                --framer-line-height: 1.38em !important;
+            }
+            .framer-U9Z1L .framer-styles-preset-10mxmtu:not(.rich-text-wrapper),
+            .framer-U9Z1L .framer-styles-preset-10mxmtu.rich-text-wrapper p {
+                --framer-font-size: calc(var(--framer-root-font-size, 1rem) * 0.9375) !important;
+            }
+            .framer-U9Z1L .framer-styles-preset-4n8m8y:not(.rich-text-wrapper),
+            .framer-U9Z1L .framer-styles-preset-4n8m8y.rich-text-wrapper p,
+            .framer-U9Z1L .framer-styles-preset-b3i2gt:not(.rich-text-wrapper),
+            .framer-U9Z1L .framer-styles-preset-b3i2gt.rich-text-wrapper p {
+                --framer-font-size: calc(var(--framer-root-font-size, 1rem) * 0.84375) !important;
+                --framer-line-height: 1.38em !important;
+            }
+            .framer-U9Z1L .framer-styles-preset-5s15bx:not(.rich-text-wrapper),
+            .framer-U9Z1L .framer-styles-preset-5s15bx.rich-text-wrapper p {
+                --framer-font-size: calc(var(--framer-root-font-size, 1rem) * 0.95) !important;
+                --framer-line-height: 1.4em !important;
+            }
+            .framer-U9Z1L .framer-styles-preset-ro8efp:not(.rich-text-wrapper),
+            .framer-U9Z1L .framer-styles-preset-ro8efp.rich-text-wrapper p {
+                --framer-font-size: calc(var(--framer-root-font-size, 1rem) * 0.9375) !important;
+                --framer-line-height: 1.38em !important;
+            }
+            .framer-U9Z1L .framer-styles-preset-1eksiec:not(.rich-text-wrapper),
+            .framer-U9Z1L .framer-styles-preset-1eksiec.rich-text-wrapper p {
+                --framer-font-size: calc(var(--framer-root-font-size, 1rem) * 1) !important;
+                --framer-line-height: 1.35em !important;
+            }
+            .framer-U9Z1L .framer-styles-preset-oy4ngw:not(.rich-text-wrapper),
+            .framer-U9Z1L .framer-styles-preset-oy4ngw.rich-text-wrapper p {
+                --framer-font-size: calc(var(--framer-root-font-size, 1rem) * 1.42) !important;
+                --framer-line-height: 1.15em !important;
+            }
+            .framer-U9Z1L .framer-styles-preset-7jfpoc:not(.rich-text-wrapper),
+            .framer-U9Z1L .framer-styles-preset-7jfpoc.rich-text-wrapper p {
+                --framer-font-size: calc(var(--framer-root-font-size, 1rem) * 0.76) !important;
+                --framer-line-height: 1.28em !important;
+            }
+            .framer-U9Z1L .framer-styles-preset-bt12sr:not(.rich-text-wrapper),
+            .framer-U9Z1L .framer-styles-preset-bt12sr.rich-text-wrapper p {
+                --framer-font-size: calc(var(--framer-root-font-size, 1rem) * 0.74) !important;
+                --framer-line-height: 1.32em !important;
+            }
+
+            /* Spacious mobile invitation card alignment */
+            .framer-U9Z1L .framer-b5ilo7 {
+                padding: 0px 44px 24px 44px !important;
+            }
+            .framer-U9Z1L .framer-tvoea8,
+            .framer-U9Z1L .framer-1476qxo {
+                white-space: normal !important;
+                max-width: 100%;
+                text-align: center;
+                height: auto !important;
+            }
+            .framer-U9Z1L .framer-1pnnlsg {
+                max-width: 332px !important;
+                min-height: 392px !important;
+                gap: 12px !important;
+            }
+
+            /* Balanced 2-column event arch grid fitted cleanly inside mobile pillars */
+            .framer-U9Z1L .framer-9asjqh {
+                padding-left: 16px !important;
+                padding-right: 16px !important;
+            }
+            .framer-U9Z1L .framer-vsfarb {
+                width: 88% !important;
+                max-width: 360px !important;
+            }
+            .framer-U9Z1L .framer-1qyvpyd {
+                width: 100% !important;
+                max-width: 340px !important;
+                gap: 22px 12px !important;
+            }
             .framer-U9Z1L .framer-1mgxbj8,
             .framer-U9Z1L .framer-12ylq6h,
             .framer-U9Z1L .framer-rh6hog,
             .framer-U9Z1L .framer-1mht2qj,
             .framer-U9Z1L .framer-1d364ys,
             .framer-U9Z1L .framer-12w30e6 {
-                min-height: 234px !important;
-                padding: 28px 10px 44px !important;
+                width: calc((100% - 12px) / 2) !important;
+                min-height: 244px !important;
+                padding: 30px 10px 48px !important;
             }
             .framer-U9Z1L .framer-3sx2lp,
+            .framer-U9Z1L .framer-30c07i,
             .framer-U9Z1L .framer-1gm13n4,
             .framer-U9Z1L .framer-13b6nby,
             .framer-U9Z1L .framer-12a4ka3,
             .framer-U9Z1L .framer-1acyba0 {
-                gap: 6px !important;
-                min-height: 132px;
+                gap: 7px !important;
+                min-height: 146px !important;
+                width: 100% !important;
+            }
+            .framer-U9Z1L .framer-15taxs9,
+            .framer-U9Z1L .framer-1k0ivoq,
+            .framer-U9Z1L .framer-1t738e0,
+            .framer-U9Z1L .framer-wlrc99,
+            .framer-U9Z1L .framer-o70w53,
+            .framer-U9Z1L .framer-17qzr6c {
+                gap: 3px !important;
+            }
+
+            /* Mobile couple gallery & countdown breathing room */
+            .framer-U9Z1L .framer-m7l6la,
+            .framer-U9Z1L .framer-h1uwyh,
+            .framer-U9Z1L .framer-ccksxn,
+            .framer-U9Z1L .framer-u6wnf6,
+            .framer-U9Z1L .framer-2oy5hi {
+                width: 190px !important;
+            }
+            .framer-U9Z1L .framer-1c14dff {
+                top: -28px !important;
+                bottom: auto !important;
+                height: 64px !important;
+            }
+            .framer-U9Z1L .framer-dz8m7j,
+            .framer-U9Z1L .framer-csh4it {
+                max-width: 310px !important;
             }
             .framer-U9Z1L .framer-hqvq9s {
-                padding-bottom: 268px !important;
+                padding: 0px 24px 258px 24px !important;
                 gap: 20px !important;
             }
         }
@@ -5643,6 +5779,7 @@
                 padding-bottom: 62px !important;
             }
             .framer-U9Z1L .framer-3sx2lp,
+            .framer-U9Z1L .framer-30c07i,
             .framer-U9Z1L .framer-1gm13n4,
             .framer-U9Z1L .framer-13b6nby,
             .framer-U9Z1L .framer-12a4ka3,
@@ -5722,6 +5859,12 @@
             .framer-U9Z1L .framer-1c14dff { height: 126px !important; }
             .framer-U9Z1L .framer-1yzay5h { height: 118px !important; bottom: -56px !important; }
         }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 
 </head>
@@ -5731,94 +5874,105 @@
     <!-- Start of bodyStart -->
     <!-- Snippet: ZZKohcsTl -->
     <!-- Plugin: api -->
-    <!-- tap-to-open-music -->
+    <!-- video-intro-autoplay -->
     <style>
-        #fw-cover {
+        #fw-video-intro {
             position: fixed;
             inset: 0;
             width: 100%;
             height: 100vh;
             height: 100dvh;
             z-index: 2147483000;
-            background: #f4f4f4 url("/assets/cover-portrait.jpg") center/cover no-repeat;
-            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 42%, #f7dce1 0%, #fbe9e5 52%, #fff0e1 100%);
             touch-action: none;
+            overscroll-behavior: none;
             -webkit-tap-highlight-color: transparent;
             -webkit-user-select: none;
             user-select: none;
-            transition: opacity .8s ease, transform 1s ease
+            opacity: 1;
+            transform: scale(1);
+            filter: blur(0px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), filter 0.85s ease;
+            will-change: opacity, transform;
         }
 
-        @media (min-aspect-ratio:3/5) and (max-aspect-ratio:999/1000) {
-            #fw-cover {
-                background-image: none;
-                overflow: hidden
-            }
-            #fw-cover::before,
-            #fw-cover::after {
-                content: "";
-                position: absolute;
-                inset: 0;
-                background: url(/assets/cover-portrait.jpg) center/contain no-repeat;
-                pointer-events: none
-            }
-            #fw-cover::before {
-                inset: -60px;
-                background-size: cover;
-                filter: blur(28px) brightness(.97) saturate(1.05)
-            }
+        #fw-intro-video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            pointer-events: none;
         }
 
-        @media (min-aspect-ratio:1/1) {
-            #fw-cover {
-                background-image: none;
-                overflow: hidden
-            }
-            #fw-cover::before,
-            #fw-cover::after {
-                content: "";
-                position: absolute;
-                inset: 0;
-                background: url(/assets/cover-landscape.jpg) center/contain no-repeat;
-                pointer-events: none
-            }
-            #fw-cover::before {
-                inset: -60px;
-                background-size: cover;
-                filter: blur(28px) brightness(.92) saturate(1.1)
+        @media (min-aspect-ratio: 1/1) {
+            #fw-intro-video {
+                width: auto;
+                max-width: 100%;
+                height: 100%;
+                max-height: 100dvh;
+                object-fit: contain;
             }
         }
 
-        #fw-cover.fw-hide {
+        #fw-intro-video::-webkit-media-controls,
+        #fw-intro-video::-webkit-media-controls-enclosure,
+        #fw-intro-video::-webkit-media-controls-panel,
+        #fw-intro-video::-webkit-media-controls-play-button,
+        #fw-intro-video::-webkit-media-controls-start-playback-button {
+            display: none !important;
+            -webkit-appearance: none !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
+        #fw-video-intro.fw-hide {
             opacity: 0;
-            transform: scale(1.04);
-            pointer-events: none
+            transform: scale(1.045);
+            filter: blur(6px);
+            pointer-events: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #fw-video-intro {
+                transition: opacity 0.35s ease;
+            }
+            #fw-video-intro.fw-hide {
+                transform: none;
+                filter: none;
+            }
         }
 
         html.fw-locked,
         html.fw-locked body {
-            overflow: hidden !important
+            overflow: hidden !important;
         }
     </style>
-    <div id="fw-cover" role="button" tabindex="0" aria-label="Tap to open invitation" data-lenis-prevent></div>
+    <div id="fw-video-intro" aria-hidden="true" data-lenis-prevent>
+        <video id="fw-intro-video" autoplay muted playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" controlslist="nodownload nofullscreen noremoteplayback">
+            <source src="/assets/aistudio/5657178e6e2505cd413eb7adfa37e314__1__7654650b.mp4" type="video/mp4">
+        </video>
+    </div>
     <script>
         (function() {
-            // Lives in the site's <body>-start custom code, not in a React component,
-            // so it paints before the rest of the (very large) page HTML arrives and
-            // works before the React app has loaded.
             var SRC = "https://framerusercontent.com/assets/oMOKiqtpEnuUGW2bff5S6TOZxk.mp3";
-            var cover = document.getElementById("fw-cover");
+            var intro = document.getElementById("fw-video-intro");
+            var video = document.getElementById("fw-intro-video");
             var root = document.documentElement;
-            if (!cover) {
+
+            function releaseWebsite() {
                 if (window.__fwResumeTime) window.__fwResumeTime();
                 if (window.__fwReleaseInView) window.__fwReleaseInView();
-                return;
             }
-            root.classList.add("fw-locked");
 
-            // One shared player for the page. The MusicButton code component reuses
-            // window.__fwMusic when it already exists, so the button pauses/resumes
-            // this exact audio element. Same shape as MusicButton's own manager.
+            // Shared music player reused by MusicButton
             var mgr = window.__fwMusic;
             if (!mgr) {
                 var audio = new Audio();
@@ -5878,8 +6032,6 @@
                 window.__fwMusic = mgr;
             }
 
-            // If play() is ever rejected, try again on the next real interaction
-            // anywhere, instead of leaving the page silent.
             function armRetry() {
                 var evs = ["touchend", "click", "keydown"];
 
@@ -5891,8 +6043,6 @@
 
                 function retry() {
                     if (mgr.userPaused || !mgr.audio.paused) return done();
-                    // Claim the shared debounce so a tap that lands on the music button
-                    // isn't also read as "pause" by the button's own handler.
                     mgr.lastToggleAt = Date.now();
                     var q = mgr.play();
                     if (q && q.then) q.then(done, function() {});
@@ -5903,48 +6053,110 @@
                 });
             }
 
-            var opened = false;
+            if (!intro || !video) {
+                root.classList.remove("fw-locked");
+                releaseWebsite();
+                return;
+            }
 
-            function open() {
-                if (opened) return;
-                opened = true;
-                // play() must run synchronously inside a user-activation event. On touch
-                // screens only touchend / pointerup / click count as activation;
-                // touchstart / pointerdown do not, which is why Android rejected the
-                // previous version while iOS (more lenient) accepted it.
+            root.classList.add("fw-locked");
+
+            var finished = false;
+            var stallTimer = null;
+            var maxTimer = null;
+
+            function finishIntro() {
+                if (finished) return;
+                finished = true;
+
+                if (stallTimer) clearTimeout(stallTimer);
+                if (maxTimer) clearTimeout(maxTimer);
+
+                video.removeEventListener("ended", finishIntro);
+                video.removeEventListener("error", finishIntro);
+                video.removeEventListener("timeupdate", onTimeUpdate);
+                video.removeEventListener("loadedmetadata", onMetadata);
+                video.removeEventListener("canplay", startPlayback);
+
+                // Unlock scrolling and start background music cleanly
+                root.classList.remove("fw-locked");
                 mgr.lastToggleAt = Date.now();
                 if (!mgr.userPaused) {
                     var p = mgr.play();
                     if (p && p.catch) p.catch(armRetry);
                 }
-                cover.classList.add("fw-hide");
-                root.classList.remove("fw-locked");
+
+                // Smooth cinematic fade-out directly into the already-mounted wedding site
+                requestAnimationFrame(function() {
+                    intro.classList.add("fw-hide");
+                });
+
+                // Start Framer hero timeline as the intro dissolves so there is zero blank gap
+                setTimeout(releaseWebsite, 220);
+
                 setTimeout(function() {
-                    if (cover.parentNode) cover.parentNode.removeChild(cover);
-                }, 900);
-                // Step 2 starts only once Step 1 (the 0.8s poster fade) has finished.
-                setTimeout(function() {
-                    if (window.__fwResumeTime) window.__fwResumeTime();
-                    if (window.__fwReleaseInView) window.__fwReleaseInView();
-                }, 800);
+                    try {
+                        video.pause();
+                        video.removeAttribute("src");
+                        while (video.firstChild) video.removeChild(video.firstChild);
+                        video.load();
+                    } catch (_) {}
+                    if (intro.parentNode) intro.parentNode.removeChild(intro);
+                }, 950);
             }
 
-            // preventDefault on touchend stops the browser's follow-up synthetic click,
-            // which would otherwise fall through the fading cover onto whatever part of
-            // the invite sits under the finger.
-            cover.addEventListener("touchend", function(e) {
-                e.preventDefault();
-                open();
-            }, {
-                passive: false
-            });
-            cover.addEventListener("click", open);
-            cover.addEventListener("keydown", function(e) {
-                if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    open();
+            function onTimeUpdate() {
+                if (finished) return;
+                if (video.duration && isFinite(video.duration) && video.currentTime >= video.duration - 0.16) {
+                    finishIntro();
                 }
-            });
+            }
+
+            function onMetadata() {
+                if (finished) return;
+                if (video.duration && isFinite(video.duration)) {
+                    if (maxTimer) clearTimeout(maxTimer);
+                    maxTimer = setTimeout(finishIntro, Math.ceil(video.duration * 1000) + 700);
+                }
+            }
+
+            function startPlayback() {
+                if (finished) return;
+                video.muted = true;
+                video.defaultMuted = true;
+                video.playsInline = true;
+                video.setAttribute("muted", "");
+                video.setAttribute("playsinline", "");
+                video.setAttribute("webkit-playsinline", "");
+                try {
+                    var playPromise = video.play();
+                    if (playPromise && typeof playPromise.catch === "function") {
+                        playPromise.catch(function() {
+                            finishIntro();
+                        });
+                    }
+                } catch (_) {
+                    finishIntro();
+                }
+            }
+
+            var sourceEl = video.querySelector("source");
+            if (sourceEl) sourceEl.addEventListener("error", finishIntro);
+            video.addEventListener("error", finishIntro);
+            video.addEventListener("ended", finishIntro);
+            video.addEventListener("timeupdate", onTimeUpdate);
+            video.addEventListener("loadedmetadata", onMetadata);
+            video.addEventListener("canplay", startPlayback);
+
+            // Fallback watchdogs so slow networks or unsupported decoders never stall on a blank screen
+            stallTimer = setTimeout(function() {
+                if (!finished && video.paused && video.currentTime === 0 && video.readyState < 2) {
+                    finishIntro();
+                }
+            }, 2800);
+            maxTimer = setTimeout(finishIntro, 6500);
+
+            startPlayback();
         })();
     </script>
 
