@@ -5,7 +5,7 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="generator" content="Framer b01dfd3">
     <title>Rohan &amp; Aadhya — Wedding Invitation</title>
     <meta name="description" content="Wedding Invitation of Rohan Mehta &amp; Aadhya Sharma — 18 February 2027, Jaipur">
@@ -3378,7 +3378,7 @@
             --framer-text-transform: none
         }
 
-        @media (max-width:767px) and (min-width:0) {
+        @media (max-width:767.98px) {
             .framer-IXyL6 .framer-styles-preset-oy4ngw:not(.rich-text-wrapper),
             .framer-IXyL6 .framer-styles-preset-oy4ngw.rich-text-wrapper p {
                 --framer-font-family: "Minion Pro Semibold", "Minion Pro Semibold Placeholder", sans-serif;
@@ -3436,7 +3436,7 @@
             --framer-text-transform: none
         }
 
-        @media (max-width:767px) and (min-width:0) {
+        @media (max-width:767.98px) {
             .framer-9nOK6 .framer-styles-preset-7jfpoc:not(.rich-text-wrapper),
             .framer-9nOK6 .framer-styles-preset-7jfpoc.rich-text-wrapper p {
                 --framer-font-family: "Minion Pro Semibold", "Minion Pro Semibold Placeholder", sans-serif;
@@ -3494,7 +3494,7 @@
             --framer-text-transform: none
         }
 
-        @media (max-width:767px) and (min-width:0) {
+        @media (max-width:767.98px) {
             .framer-kNn4F .framer-styles-preset-bt12sr:not(.rich-text-wrapper),
             .framer-kNn4F .framer-styles-preset-bt12sr.rich-text-wrapper p {
                 --framer-font-family: "Minion Pro Regular", "Minion Pro Regular Placeholder", sans-serif;
@@ -5439,7 +5439,7 @@
             position: absolute;
             left: 0;
             right: 0;
-            bottom: clamp(12px, 2.3vw, 42px);
+            bottom: 14px;
             z-index: 4;
             display: flex;
             flex-direction: column;
@@ -5467,46 +5467,260 @@
         }
         .somay-brand-monogram {
             display: block;
-            width: clamp(28px, 4.3vw, 72px);
+            width: 34px;
             height: auto;
             aspect-ratio: 100 / 128;
         }
         .somay-brand-title {
-            margin: clamp(8px, 1.4vw, 24px) 0 0;
+            margin: 10px 0 0;
             color: #E8C77E;
             font-family: "Cinzel", Georgia, serif;
             font-weight: 400;
-            font-size: clamp(11px, 1.45vw, 22px);
+            font-size: 13px;
             line-height: 1.25;
-            letter-spacing: 0.36em;
-            text-indent: 0.36em;
+            letter-spacing: 0.34em;
+            text-indent: 0.34em;
             text-transform: uppercase;
             white-space: nowrap;
         }
         .somay-brand-phone {
-            margin: clamp(6px, 1.1vw, 18px) 0 0;
+            margin: 4px 0 0;
+            padding: 8px 14px;
+            min-height: 44px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: clamp(7px, 0.95vw, 15px);
+            gap: 8px;
             color: #E8C77E;
             text-decoration: none;
             font-family: "Cinzel", Georgia, serif;
             font-weight: 400;
-            font-size: clamp(11px, 1.35vw, 20px);
+            font-size: 13px;
             line-height: 1.2;
-            letter-spacing: 0.16em;
+            letter-spacing: 0.14em;
             white-space: nowrap;
+            border-radius: 6px;
             transition: opacity 0.25s ease;
         }
         .somay-brand-phone:hover {
             opacity: 0.85;
         }
+        .somay-brand-phone:focus-visible {
+            outline: 1.5px solid #E8C77E;
+            outline-offset: 2px;
+        }
         .somay-brand-phone-icon {
-            width: clamp(18px, 2.3vw, 36px);
-            height: clamp(18px, 2.3vw, 36px);
+            width: 22px;
+            height: 22px;
             flex-shrink: 0;
             display: block;
+        }
+        @media (min-width: 768px) {
+            .somay-brand-sig { bottom: 20px; }
+            .somay-brand-monogram { width: 40px; }
+            .somay-brand-title { margin-top: 12px; font-size: 14px; }
+            .somay-brand-phone { margin-top: 8px; padding: 6px 12px; min-height: 36px; font-size: 14px; gap: 9px; }
+            .somay-brand-phone-icon { width: 24px; height: 24px; }
+        }
+        @media (min-width: 960px) {
+            .somay-brand-sig { bottom: 24px; }
+            .somay-brand-monogram { width: 46px; }
+            .somay-brand-title { margin-top: 14px; font-size: 16px; }
+            .somay-brand-phone { margin-top: 10px; font-size: 15px; gap: 11px; }
+            .somay-brand-phone-icon { width: 26px; height: 26px; }
+        }
+        @media (min-width: 1280px) {
+            .somay-brand-sig { bottom: 30px; }
+            .somay-brand-monogram { width: 56px; }
+            .somay-brand-title { margin-top: 18px; font-size: 18px; }
+            .somay-brand-phone { margin-top: 12px; font-size: 17px; gap: 12px; }
+            .somay-brand-phone-icon { width: 30px; height: 30px; }
+        }
+        @media (min-width: 1515px) {
+            .somay-brand-sig { bottom: 36px; }
+            .somay-brand-monogram { width: 64px; }
+            .somay-brand-title { margin-top: 20px; font-size: 20px; }
+            .somay-brand-phone { margin-top: 14px; font-size: 19px; gap: 14px; }
+            .somay-brand-phone-icon { width: 33px; height: 33px; }
+        }
+        @media (min-width: 1920px) {
+            .somay-brand-sig { bottom: 44px; }
+            .somay-brand-monogram { width: 74px; }
+            .somay-brand-title { margin-top: 24px; font-size: 23px; }
+            .somay-brand-phone { margin-top: 16px; font-size: 21px; gap: 16px; }
+            .somay-brand-phone-icon { width: 38px; height: 38px; }
+        }
+    </style>
+
+    <style id="responsive-polish-styles">
+        html, body {
+            overflow-x: clip;
+            max-width: 100%;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        /* Viewport-fixed floating music button dock (stays fixed even when mobile wrapper uses transform) */
+        #fw-music-dock {
+            position: fixed;
+            z-index: 2147482000;
+            bottom: max(18px, calc(env(safe-area-inset-bottom, 0px) + 14px));
+            right: max(16px, calc(env(safe-area-inset-right, 0px) + 14px));
+            width: 48px;
+            height: 48px;
+            pointer-events: auto;
+        }
+        #fw-music-dock button:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 3px;
+        }
+        @media (min-width: 768px) {
+            #fw-music-dock {
+                width: clamp(48px, 3.6vw, 58px);
+                height: clamp(48px, 3.6vw, 58px);
+                bottom: clamp(22px, 3.2vh, 38px);
+                right: clamp(18px, 2.5vw, 34px);
+            }
+        }
+        @media (max-width: 767.98px) {
+            .framer-U9Z1L .framer-6n2z9m-container {
+                display: none !important;
+            }
+        }
+        body:has(#fw-music-dock) .framer-U9Z1L .framer-6n2z9m-container {
+            display: none !important;
+        }
+
+        /* Prevent event card venue/time clipping across mobile, tablet, and desktop */
+        .framer-U9Z1L .framer-3sx2lp,
+        .framer-U9Z1L .framer-1gm13n4,
+        .framer-U9Z1L .framer-13b6nby,
+        .framer-U9Z1L .framer-12a4ka3,
+        .framer-U9Z1L .framer-1acyba0 {
+            height: auto !important;
+            overflow: visible !important;
+        }
+        .framer-U9Z1L .framer-1mgxbj8,
+        .framer-U9Z1L .framer-12ylq6h,
+        .framer-U9Z1L .framer-rh6hog,
+        .framer-U9Z1L .framer-1mht2qj,
+        .framer-U9Z1L .framer-1d364ys,
+        .framer-U9Z1L .framer-12w30e6 {
+            height: auto !important;
+            max-height: none !important;
+        }
+        @media (max-width: 767.98px) {
+            .framer-U9Z1L .framer-1mgxbj8,
+            .framer-U9Z1L .framer-12ylq6h,
+            .framer-U9Z1L .framer-rh6hog,
+            .framer-U9Z1L .framer-1mht2qj,
+            .framer-U9Z1L .framer-1d364ys,
+            .framer-U9Z1L .framer-12w30e6 {
+                min-height: 234px !important;
+                padding: 28px 10px 44px !important;
+            }
+            .framer-U9Z1L .framer-3sx2lp,
+            .framer-U9Z1L .framer-1gm13n4,
+            .framer-U9Z1L .framer-13b6nby,
+            .framer-U9Z1L .framer-12a4ka3,
+            .framer-U9Z1L .framer-1acyba0 {
+                gap: 6px !important;
+                min-height: 132px;
+            }
+            .framer-U9Z1L .framer-hqvq9s {
+                padding-bottom: 268px !important;
+                gap: 20px !important;
+            }
+        }
+        @media (min-width: 768px) and (max-width: 959.98px) {
+            .framer-U9Z1L .framer-1mgxbj8,
+            .framer-U9Z1L .framer-12ylq6h,
+            .framer-U9Z1L .framer-rh6hog,
+            .framer-U9Z1L .framer-1mht2qj,
+            .framer-U9Z1L .framer-1d364ys,
+            .framer-U9Z1L .framer-12w30e6 {
+                padding-top: 38px !important;
+                padding-bottom: 62px !important;
+            }
+            .framer-U9Z1L .framer-3sx2lp,
+            .framer-U9Z1L .framer-1gm13n4,
+            .framer-U9Z1L .framer-13b6nby,
+            .framer-U9Z1L .framer-12a4ka3,
+            .framer-U9Z1L .framer-1acyba0 {
+                gap: 8px !important;
+                min-height: 155px;
+            }
+        }
+
+        /* Allow Invitation Details containers to breathe cleanly without overlapping */
+        .framer-U9Z1L .framer-tvoea8,
+        .framer-U9Z1L .framer-1476qxo {
+            height: auto !important;
+            min-height: 24px;
+        }
+        .framer-U9Z1L .framer-1pnnlsg {
+            height: auto !important;
+            min-height: 379px;
+            gap: 10px;
+        }
+        @media (min-width: 768px) {
+            .framer-U9Z1L .framer-1pnnlsg {
+                min-height: 673px;
+                gap: 16px;
+            }
+        }
+        @media (min-width: 1280px) {
+            .framer-U9Z1L .framer-1pnnlsg {
+                min-height: 1051px;
+                gap: 24px;
+            }
+        }
+
+        /* Proportionally scale scrolling couple gallery cards on tablet & laptop/desktop */
+        @media (min-width: 768px) {
+            .framer-U9Z1L .framer-m7l6la,
+            .framer-U9Z1L .framer-h1uwyh,
+            .framer-U9Z1L .framer-ccksxn,
+            .framer-U9Z1L .framer-u6wnf6,
+            .framer-U9Z1L .framer-2oy5hi { width: 220px !important; }
+            .framer-U9Z1L .framer-1c14dff { inset: -30px 0 auto !important; height: 74px !important; }
+            .framer-U9Z1L .framer-1yzay5h { height: 68px !important; bottom: -32px !important; width: 108% !important; left: -4% !important; }
+        }
+        @media (min-width: 960px) {
+            .framer-U9Z1L .framer-m7l6la,
+            .framer-U9Z1L .framer-h1uwyh,
+            .framer-U9Z1L .framer-ccksxn,
+            .framer-U9Z1L .framer-u6wnf6,
+            .framer-U9Z1L .framer-2oy5hi { width: 255px !important; }
+            .framer-U9Z1L .framer-1c14dff { height: 84px !important; }
+            .framer-U9Z1L .framer-1yzay5h { height: 78px !important; bottom: -36px !important; }
+        }
+        @media (min-width: 1280px) {
+            .framer-U9Z1L .framer-m7l6la,
+            .framer-U9Z1L .framer-h1uwyh,
+            .framer-U9Z1L .framer-ccksxn,
+            .framer-U9Z1L .framer-u6wnf6,
+            .framer-U9Z1L .framer-2oy5hi { width: 295px !important; }
+            .framer-U9Z1L .framer-1c14dff { height: 96px !important; }
+            .framer-U9Z1L .framer-1yzay5h { height: 90px !important; bottom: -42px !important; }
+        }
+        @media (min-width: 1515px) {
+            .framer-U9Z1L .framer-m7l6la,
+            .framer-U9Z1L .framer-h1uwyh,
+            .framer-U9Z1L .framer-ccksxn,
+            .framer-U9Z1L .framer-u6wnf6,
+            .framer-U9Z1L .framer-2oy5hi { width: 335px !important; }
+            .framer-U9Z1L .framer-1c14dff { height: 110px !important; }
+            .framer-U9Z1L .framer-1yzay5h { height: 102px !important; bottom: -48px !important; }
+        }
+        @media (min-width: 1920px) {
+            .framer-U9Z1L .framer-m7l6la,
+            .framer-U9Z1L .framer-h1uwyh,
+            .framer-U9Z1L .framer-ccksxn,
+            .framer-U9Z1L .framer-u6wnf6,
+            .framer-U9Z1L .framer-2oy5hi { width: 390px !important; }
+            .framer-U9Z1L .framer-1c14dff { height: 126px !important; }
+            .framer-U9Z1L .framer-1yzay5h { height: 118px !important; bottom: -56px !important; }
         }
     </style>
 
@@ -5522,6 +5736,9 @@
         #fw-cover {
             position: fixed;
             inset: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
             z-index: 2147483000;
             background: #f4f4f4 url("/assets/cover-portrait.jpg") center/cover no-repeat;
             cursor: pointer;
@@ -5530,6 +5747,26 @@
             -webkit-user-select: none;
             user-select: none;
             transition: opacity .8s ease, transform 1s ease
+        }
+
+        @media (min-aspect-ratio:3/5) and (max-aspect-ratio:999/1000) {
+            #fw-cover {
+                background-image: none;
+                overflow: hidden
+            }
+            #fw-cover::before,
+            #fw-cover::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: url(/assets/cover-portrait.jpg) center/contain no-repeat;
+                pointer-events: none
+            }
+            #fw-cover::before {
+                inset: -60px;
+                background-size: cover;
+                filter: blur(28px) brightness(.97) saturate(1.05)
+            }
         }
 
         @media (min-aspect-ratio:1/1) {
@@ -6303,10 +6540,7 @@
                     }
 
                     @media (max-width: 767.98px) {
-                        [data-invitation-layout=&quot;
-                        R6lp&quot;
-                        ] &gt;
-                        [data-invitation-content] {
+                        [data-invitation-layout="R6lp"] > [data-invitation-content] {
                             width: 430px !important;
                             min-width: 430px !important;
                             max-width: 430px !important;
@@ -6317,16 +6551,21 @@
                     (function() {
                         try {
                             var w = document.documentElement.clientWidth;
-                            if (!w || window.matchMedia("(max-width: 767.98px)").matches) return;
-                            if (document.getElementById("inv-presize")) return;
-                            var B = [768, 834, 960, 1280, 1515, 1920],
-                                b = B[0];
-                            for (var i = 0; i < B.length; i++) {
-                                if (B[i] <= w) b = B[i];
-                            }
+                            if (!w) return;
+                            var old = document.getElementById("inv-presize");
+                            if (old) old.remove();
                             var s = document.createElement("style");
                             s.id = "inv-presize";
-                            s.textContent = "[data-invitation-layout] > [data-invitation-content]{width:" + b + "px;min-width:" + b + "px;max-width:" + b + "px;zoom:" + (w / b) + "}";
+                            if (window.matchMedia("(max-width: 767.98px)").matches) {
+                                s.textContent = "@media (max-width: 767.98px){[data-invitation-layout] > [data-invitation-content]{width:430px;min-width:430px;max-width:430px;transform:scale(" + (w / 430) + ");transform-origin:50% 0}}";
+                            } else {
+                                var B = [768, 834, 960, 1280, 1515, 1920],
+                                    b = B[0];
+                                for (var i = 0; i < B.length; i++) {
+                                    if (B[i] <= w) b = B[i];
+                                }
+                                s.textContent = "@media (min-width: 768px){[data-invitation-layout] > [data-invitation-content]{width:" + b + "px;min-width:" + b + "px;max-width:" + b + "px;zoom:" + (w / b) + "}}";
+                            }
                             document.head.appendChild(s);
                         } catch (e) {}
                     })()
