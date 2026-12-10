@@ -26,6 +26,288 @@ const FRAMER_SITE_BASE = 'https://framerusercontent.com/sites/3usCmzLrz3xHMwnjbL
 const ALLOWED_FRAMER_FILE = /^[A-Za-z0-9._@-]+\.(mjs|js|json)$/;
 const bundleCache = new Map();
 
+const DEFAULT_WEDDING_CONFIG = {
+  brideName: 'Aadhya Sharma',
+  groomName: 'Rohan Mehta',
+  coupleShortNames: 'Rohan & Aadhya',
+  weddingDate: '18 February 2027',
+  blessingsKicker: 'Best Wishes From',
+  blessingsHeading: 'With Love & Blessings',
+  blessingsSubtitle: 'Together with the blessings of our families,',
+  brideFamilyTitle: "Bride's Family",
+  brideFamilyParents: 'Mr. Rajesh Sharma & Mrs. Sunita Sharma',
+  brideFamilyNote: 'Sharma Parivar',
+  groomFamilyTitle: "Groom's Family",
+  groomFamilyParents: 'Mr. Amit Mehta & Mrs. Neelam Mehta',
+  groomFamilyNote: 'Mehta Parivar',
+  familyBlessingMessage: 'With hearts full of gratitude and joy, both families warmly welcome you to grace this auspicious occasion with your presence and shower your loving blessings upon Rohan & Aadhya.',
+  floralCrestImage: '/src/assets/images/royal_floral_crest_transparent.png',
+  venueKicker: 'The Wedding Venue',
+  venueName: 'The Royal Palace',
+  venueAddressLine1: 'Bhawani Singh Road, Rambagh Circle',
+  venueAddressLine2: 'Jaipur, Rajasthan 302005, India',
+  venueTiming: 'Thursday, 18 February 2027 \u00B7 5:00 PM Onwards',
+  venueLandmark: 'Valet parking and royal hospitality arranged at the main palace courtyard.',
+  venueImage: '/src/assets/images/royal_palace_jaipur_1796893043802.jpg',
+  venueMapsUrl: 'https://www.google.com/maps/search/?api=1&query=The+Royal+Palace%2C+Jaipur%2C+Rajasthan',
+};
+
+function buildFwWeddingDetailsRsvpCode() {
+  const defaultsJson = JSON.stringify(DEFAULT_WEDDING_CONFIG);
+  return `
+const RD_DEFAULTS = ${defaultsJson};
+function FwWeddingDetailsRsvp() {
+  let [cfg, setCfg] = l(() => Object.assign({}, RD_DEFAULTS, (typeof window < "u" && window.WEDDING_TEMPLATE_DATA) || {}));
+  let secRef = u(null);
+
+  v(() => {
+    if (typeof window > "u") return;
+    let onUpd = (ev) => {
+      let next = (ev && ev.detail) || window.WEDDING_TEMPLATE_DATA;
+      if (next && typeof next === "object") {
+        setCfg(Object.assign({}, RD_DEFAULTS, next));
+      }
+    };
+    window.addEventListener("wedding-template-updated", onUpd);
+    return () => window.removeEventListener("wedding-template-updated", onUpd);
+  }, []);
+
+  v(() => {
+    let root = secRef.current;
+    if (!root || typeof window > "u" || typeof IntersectionObserver !== "function") return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let nodes = Array.from(root.querySelectorAll('.rd-chapter[data-rd-reveal="true"]'));
+    if (!nodes.length) return;
+    let vh = window.innerHeight || 800;
+    let toObserve = [];
+    nodes.forEach((el) => {
+      let rect = el.getBoundingClientRect();
+      if (rect.top > vh * 0.96) {
+        el.classList.add("rd-reveal-pending");
+        toObserve.push(el);
+      }
+    });
+    if (!toObserve.length) return;
+    let obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove("rd-reveal-pending");
+          entry.target.classList.add("rd-reveal-visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -32px 0px" });
+    toObserve.forEach((el) => obs.observe(el));
+    return () => obs.disconnect();
+  }, []);
+
+  return /*#__PURE__*/ p("section", {
+    className: "rd-page",
+    id: "wedding-details",
+    "data-framer-name": "Wedding Details",
+    "aria-label": "Wedding Details",
+    ref: secRef,
+    children: [
+      /*#__PURE__*/ m("div", { className: "rd-pattern-bg", "aria-hidden": "true" }),
+      /*#__PURE__*/ p("div", {
+        className: "rd-container",
+        children: [
+          /*#__PURE__*/ p("div", {
+            className: "rd-chapter rd-blessings",
+            "data-rd-reveal": "true",
+            children: [
+              /*#__PURE__*/ m("div", {
+                className: "rd-crest-wrap",
+                children: /*#__PURE__*/ m("img", {
+                  className: "rd-crest-img",
+                  src: cfg.floralCrestImage,
+                  alt: "Traditional Indian lotus and marigold wedding floral crest",
+                  loading: "lazy",
+                  decoding: "async",
+                  referrerPolicy: "no-referrer"
+                })
+              }),
+              /*#__PURE__*/ m("p", {
+                className: "rd-kicker",
+                "data-template-field": "blessingsKicker",
+                children: cfg.blessingsKicker
+              }),
+              /*#__PURE__*/ m("h2", {
+                className: "rd-heading",
+                "data-template-field": "blessingsHeading",
+                children: cfg.blessingsHeading
+              }),
+              /*#__PURE__*/ m("div", {
+                className: "rd-divider",
+                "aria-hidden": "true",
+                children: /*#__PURE__*/ p("svg", {
+                  viewBox: "0 0 220 18",
+                  fill: "none",
+                  children: [
+                    /*#__PURE__*/ m("line", { x1: "0", y1: "9", x2: "86", y2: "9", stroke: "#C59746", strokeWidth: "1", strokeOpacity: "0.7" }),
+                    /*#__PURE__*/ m("path", { d: "M110 1.5L114.5 9L110 16.5L105.5 9L110 1.5Z", fill: "#C59746" }),
+                    /*#__PURE__*/ m("circle", { cx: "96", cy: "9", r: "2.2", fill: "#C59746", fillOpacity: "0.75" }),
+                    /*#__PURE__*/ m("circle", { cx: "124", cy: "9", r: "2.2", fill: "#C59746", fillOpacity: "0.75" }),
+                    /*#__PURE__*/ m("line", { x1: "134", y1: "9", x2: "220", y2: "9", stroke: "#C59746", strokeWidth: "1", strokeOpacity: "0.7" })
+                  ]
+                })
+              }),
+              /*#__PURE__*/ m("p", {
+                className: "rd-lead",
+                "data-template-field": "blessingsSubtitle",
+                children: cfg.blessingsSubtitle
+              }),
+              /*#__PURE__*/ p("div", {
+                className: "rd-families-frame",
+                children: [
+                  /*#__PURE__*/ m("span", { className: "rd-corner rd-corner-tl", "aria-hidden": "true" }),
+                  /*#__PURE__*/ m("span", { className: "rd-corner rd-corner-tr", "aria-hidden": "true" }),
+                  /*#__PURE__*/ m("span", { className: "rd-corner rd-corner-bl", "aria-hidden": "true" }),
+                  /*#__PURE__*/ m("span", { className: "rd-corner rd-corner-br", "aria-hidden": "true" }),
+                  /*#__PURE__*/ p("div", {
+                    className: "rd-families-grid",
+                    children: [
+                      /*#__PURE__*/ p("div", {
+                        className: "rd-family-col",
+                        children: [
+                          /*#__PURE__*/ m("p", { className: "rd-family-role", "data-template-field": "brideFamilyTitle", children: cfg.brideFamilyTitle }),
+                          /*#__PURE__*/ m("p", { className: "rd-family-names", "data-template-field": "brideFamilyParents", children: cfg.brideFamilyParents }),
+                          /*#__PURE__*/ m("p", { className: "rd-family-note", "data-template-field": "brideFamilyNote", children: cfg.brideFamilyNote })
+                        ]
+                      }),
+                      /*#__PURE__*/ m("div", {
+                        className: "rd-family-ampersand",
+                        "aria-hidden": "true",
+                        children: /*#__PURE__*/ m("span", { children: "&" })
+                      }),
+                      /*#__PURE__*/ p("div", {
+                        className: "rd-family-col",
+                        children: [
+                          /*#__PURE__*/ m("p", { className: "rd-family-role", "data-template-field": "groomFamilyTitle", children: cfg.groomFamilyTitle }),
+                          /*#__PURE__*/ m("p", { className: "rd-family-names", "data-template-field": "groomFamilyParents", children: cfg.groomFamilyParents }),
+                          /*#__PURE__*/ m("p", { className: "rd-family-note", "data-template-field": "groomFamilyNote", children: cfg.groomFamilyNote })
+                        ]
+                      })
+                    ]
+                  }),
+                  /*#__PURE__*/ p("div", {
+                    className: "rd-blessing-sep",
+                    "aria-hidden": "true",
+                    children: [
+                      /*#__PURE__*/ m("span", { className: "rd-blessing-sep-line" }),
+                      /*#__PURE__*/ p("svg", {
+                        viewBox: "0 0 22 14",
+                        fill: "none",
+                        children: [
+                          /*#__PURE__*/ m("path", { d: "M11 1L14.5 7L11 13L7.5 7L11 1Z", stroke: "#C59746", strokeWidth: "1.2", fill: "rgba(197,151,70,0.22)" }),
+                          /*#__PURE__*/ m("circle", { cx: "2.5", cy: "7", r: "1.5", fill: "#C59746", fillOpacity: "0.7" }),
+                          /*#__PURE__*/ m("circle", { cx: "19.5", cy: "7", r: "1.5", fill: "#C59746", fillOpacity: "0.7" })
+                        ]
+                      }),
+                      /*#__PURE__*/ m("span", { className: "rd-blessing-sep-line" })
+                    ]
+                  }),
+                  /*#__PURE__*/ m("p", {
+                    className: "rd-family-blessing",
+                    "data-template-field": "familyBlessingMessage",
+                    children: cfg.familyBlessingMessage
+                  })
+                ]
+              })
+            ]
+          }),
+          /*#__PURE__*/ m("div", {
+            className: "rd-chapter rd-venue",
+            "data-rd-reveal": "true",
+            children: /*#__PURE__*/ p("div", {
+              className: "rd-venue-card",
+              children: [
+                /*#__PURE__*/ m("span", { className: "rd-venue-corner rd-venue-corner-tl", "aria-hidden": "true" }),
+                /*#__PURE__*/ m("span", { className: "rd-venue-corner rd-venue-corner-tr", "aria-hidden": "true" }),
+                /*#__PURE__*/ m("span", { className: "rd-venue-corner rd-venue-corner-bl", "aria-hidden": "true" }),
+                /*#__PURE__*/ m("span", { className: "rd-venue-corner rd-venue-corner-br", "aria-hidden": "true" }),
+                /*#__PURE__*/ p("div", {
+                  className: "rd-venue-media",
+                  children: [
+                    /*#__PURE__*/ m("img", {
+                      className: "rd-venue-img",
+                      src: cfg.venueImage,
+                      alt: cfg.venueName + ", Jaipur decorated for a royal Indian wedding",
+                      loading: "lazy",
+                      decoding: "async",
+                      referrerPolicy: "no-referrer"
+                    }),
+                    /*#__PURE__*/ m("div", { className: "rd-venue-arch-border", "aria-hidden": "true" })
+                  ]
+                }),
+                /*#__PURE__*/ p("div", {
+                  className: "rd-venue-body",
+                  children: [
+                    /*#__PURE__*/ m("div", {
+                      className: "rd-venue-ornament",
+                      "aria-hidden": "true",
+                      children: /*#__PURE__*/ p("svg", {
+                        viewBox: "0 0 44 24",
+                        fill: "none",
+                        children: [
+                          /*#__PURE__*/ m("path", { d: "M22 2C19.5 7.5 16 11 10 12C16 13 19.5 16.5 22 22C24.5 16.5 28 13 34 12C28 11 24.5 7.5 22 2Z", stroke: "#E4BE6E", strokeWidth: "1.3", fill: "rgba(228,190,110,0.18)" }),
+                          /*#__PURE__*/ m("circle", { cx: "4", cy: "12", r: "2", fill: "#E4BE6E", fillOpacity: "0.7" }),
+                          /*#__PURE__*/ m("circle", { cx: "40", cy: "12", r: "2", fill: "#E4BE6E", fillOpacity: "0.7" })
+                        ]
+                      })
+                    }),
+                    /*#__PURE__*/ m("p", { className: "rd-kicker rd-kicker-gold", "data-template-field": "venueKicker", children: cfg.venueKicker }),
+                    /*#__PURE__*/ m("h3", { className: "rd-heading rd-heading-light rd-heading-venue", "data-template-field": "venueName", children: cfg.venueName }),
+                    /*#__PURE__*/ m("div", { className: "rd-venue-rule", "aria-hidden": "true" }),
+                    /*#__PURE__*/ p("div", {
+                      className: "rd-venue-address",
+                      children: [
+                        /*#__PURE__*/ m("p", { "data-template-field": "venueAddressLine1", children: cfg.venueAddressLine1 }),
+                        /*#__PURE__*/ m("p", { "data-template-field": "venueAddressLine2", children: cfg.venueAddressLine2 })
+                      ]
+                    }),
+                    /*#__PURE__*/ m("p", { className: "rd-venue-meta", "data-template-field": "venueTiming", children: cfg.venueTiming }),
+                    /*#__PURE__*/ m("p", { className: "rd-venue-landmark", "data-template-field": "venueLandmark", children: cfg.venueLandmark }),
+                    /*#__PURE__*/ m("div", {
+                      className: "rd-venue-actions",
+                      children: /*#__PURE__*/ p("a", {
+                        className: "rd-btn rd-btn-gold",
+                        href: cfg.venueMapsUrl,
+                        target: "_blank",
+                        rel: "noopener noreferrer",
+                        "data-template-field": "venueMapsUrl",
+                        children: [
+                          /*#__PURE__*/ p("svg", {
+                            className: "rd-btn-icon",
+                            viewBox: "0 0 24 24",
+                            fill: "none",
+                            stroke: "currentColor",
+                            strokeWidth: "2",
+                            strokeLinecap: "round",
+                            strokeLinejoin: "round",
+                            "aria-hidden": "true",
+                            children: [
+                              /*#__PURE__*/ m("path", { d: "M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" }),
+                              /*#__PURE__*/ m("circle", { cx: "12", cy: "10", r: "3" })
+                            ]
+                          }),
+                          /*#__PURE__*/ m("span", { children: "View Location" })
+                        ]
+                      })
+                    })
+                  ]
+                })
+              ]
+            })
+          })
+        ]
+      })
+    ]
+  });
+}
+`;
+}
+
 function removeBetween(source, startMarker, endMarker, includeEnd = false) {
   const start = source.indexOf(startMarker);
   if (start === -1) return source;
@@ -171,11 +453,15 @@ function transformSharedLib(body) {
       '/assets/couple-main.jpg'
     );
 
-  // 11. Responsive runtime improvements (mobile/tablet/desktop scaling, fixed music dock portal, countdown legibility)
+  // 11. Responsive runtime improvements (mobile/tablet/desktop scaling, fixed music dock portal, countdown legibility) & Wedding Details & RSVP page
   body = body
     .replace(
       'import{A as t,C as n,E as r,I as i,L as a,N as o,P as s,R as c,_ as l,b as u,c as d,j as f,l as p,o as m,p as h,s as g,w as _,y as v}from"./react.Dxe_2v0O.mjs";',
-      'import{A as t,C as n,E as r,I as i,L as a,N as o,P as s,R as c,_ as l,b as u,c as d,i as fwPortal,j as f,l as p,o as m,p as h,s as g,w as _,y as v}from"./react.Dxe_2v0O.mjs";'
+      'import{A as t,C as n,E as r,I as i,L as a,N as o,P as s,R as c,_ as l,b as u,c as d,i as fwPortal,j as f,l as p,o as m,p as h,s as g,w as _,y as v}from"./react.Dxe_2v0O.mjs";' + buildFwWeddingDetailsRsvpCode()
+    )
+    .replace(
+      '/*#__PURE__*/ p(D.div,{className:`framer-1cbaf2y`,"data-framer-name":`Content Group Location`,children:[/*#__PURE__*/ m(L,{breakpoint:x,overrides:{aDEHqVXFQ:{background:{alt:``,fit:`fill`,intrinsicHeight:3169,intrinsicWidth:2560',
+      '/*#__PURE__*/ p(D.div,{className:`framer-1cbaf2y`,"data-framer-name":`Content Group Location`,children:[/*#__PURE__*/ m(FwWeddingDetailsRsvp,{}),/*#__PURE__*/ m(L,{breakpoint:x,overrides:{aDEHqVXFQ:{background:{alt:``,fit:`fill`,intrinsicHeight:3169,intrinsicWidth:2560'
     )
     .replace(
       'Df=`(function(){try{var w=document.documentElement.clientWidth;if(!w||window.matchMedia("(max-width: 767.98px)").matches)return;if(document.getElementById("inv-presize"))return;var B=[768,834,960,1280,1515,1920],b=B[0];for(var i=0;i<B.length;i++){if(B[i]<=w)b=B[i];}var s=document.createElement("style");s.id="inv-presize";s.textContent="[data-invitation-layout] > [data-invitation-content]{width:"+b+"px;min-width:"+b+"px;max-width:"+b+"px;zoom:"+(w/b)+"}";document.head.appendChild(s);}catch(e){}})()`',
@@ -289,6 +575,11 @@ function transformSearchIndex(body) {
     return body;
   }
 }
+
+app.get('/api/wedding-config', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-cache');
+  return res.json(DEFAULT_WEDDING_CONFIG);
+});
 
 app.get('/framer-site/:file', async (req, res) => {
   const { file } = req.params;
