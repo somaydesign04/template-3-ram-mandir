@@ -130,31 +130,10 @@ function transformSharedLib(body) {
     'targetDate:`2027-02-18T00:00:00.000Z`'
   );
 
-  // 9. Append Somay Design branding signature as final element inside Elephant Photo (framer-hqvq9s)
-  const somayBrandingJsx =
-    '/*#__PURE__*/ p(`div`,{className:`somay-brand-sig`,"data-framer-name":`Somay Design Branding`,children:[' +
-      '/*#__PURE__*/ p(`svg`,{className:`somay-brand-monogram`,viewBox:`0 0 100 128`,fill:`none`,"aria-hidden":!0,children:[' +
-        '/*#__PURE__*/ m(`defs`,{children:/*#__PURE__*/ p(`linearGradient`,{id:`somay-gold-grad`,x1:`0%`,y1:`0%`,x2:`100%`,y2:`100%`,children:[' +
-          '/*#__PURE__*/ m(`stop`,{offset:`0%`,stopColor:`#F2DA9B`}),' +
-          '/*#__PURE__*/ m(`stop`,{offset:`50%`,stopColor:`#E8C77E`}),' +
-          '/*#__PURE__*/ m(`stop`,{offset:`100%`,stopColor:`#C99E4E`})' +
-        ']})}),' +
-        '/*#__PURE__*/ m(`path`,{fill:`url(#somay-gold-grad)`,d:`M 78 25 A 25 25 0 0 0 28 25 C 28 47, 71 68, 71 87 A 31 31 0 0 1 9 87 L 9 41.8 L 51 83.8 L 57.4 77.4 L 0 20 L 0 87 A 40 40 0 0 0 80 87 C 80 63, 37 42, 37 25 A 16 16 0 0 1 69 25 Z`}),' +
-        '/*#__PURE__*/ m(`path`,{fill:`url(#somay-gold-grad)`,d:`M 100 20 L 100 102 L 91 102 L 91 41.8 L 76.4 56.4 L 70 50 Z`})' +
-      ']}),' +
-      '/*#__PURE__*/ m(`p`,{className:`somay-brand-title`,children:`SOMAY DESIGN`}),' +
-      '/*#__PURE__*/ p(`a`,{className:`somay-brand-phone`,href:`tel:+918120004090`,"aria-label":`Call Somay Design at +91 8120004090`,children:[' +
-        '/*#__PURE__*/ p(`svg`,{className:`somay-brand-phone-icon`,viewBox:`0 0 40 40`,fill:`none`,"aria-hidden":!0,children:[' +
-          '/*#__PURE__*/ m(`circle`,{cx:`20`,cy:`20`,r:`18.5`,stroke:`#E8C77E`,strokeWidth:`1.6`}),' +
-          '/*#__PURE__*/ m(`g`,{transform:`translate(10.64 10.64) scale(0.78)`,children:/*#__PURE__*/ m(`path`,{d:`M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z`,stroke:`#E8C77E`,strokeWidth:`1.9`,strokeLinecap:`round`,strokeLinejoin:`round`})})' +
-        ']}),' +
-        '/*#__PURE__*/ m(`span`,{children:`+91 8120004090`})' +
-      ']})' +
-    ']})';
-
+  // 9. Update Countdown Timer high-contrast royal colors & spacing
   body = body.replace(
     'fontWeight:700,frameColor:`rgb(217, 165, 102)`,gap:39,height:`100%`,id:`kBs05XHg8`,labelColor:`rgb(136, 136, 136)`,layoutId:`kBs05XHg8`,name:`Countdown Timer`,showFrame:!1,showSeparators:!1,targetDate:`2027-02-18T00:00:00.000Z`,tint:`rgb(221, 164, 93)`,width:`100%`})})})})]',
-    `fontWeight:800,frameColor:\`rgb(201, 158, 78)\`,gap:28,height:\`100%\`,id:\`kBs05XHg8\`,labelColor:\`rgb(107, 45, 20)\`,layoutId:\`kBs05XHg8\`,name:\`Countdown Timer\`,showFrame:!1,showSeparators:!1,targetDate:\`2027-02-18T00:00:00.000Z\`,tint:\`rgb(74, 24, 13)\`,width:\`100%\`})})})}),${somayBrandingJsx}]`
+    'fontWeight:800,frameColor:`rgb(201, 158, 78)`,gap:28,height:`100%`,id:`kBs05XHg8`,labelColor:`rgb(107, 45, 20)`,layoutId:`kBs05XHg8`,name:`Countdown Timer`,showFrame:!1,showSeparators:!1,targetDate:`2027-02-18T00:00:00.000Z`,tint:`rgb(74, 24, 13)`,width:`100%`})})})})]'
   );
 
   // 10. Replace all couple photos and social preview image with local /assets/ couple photos
